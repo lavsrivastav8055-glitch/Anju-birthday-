@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f4">
+<title>For My Pyaari Anju ❤️</title>
+<style>
+:root{--pink:#e98da8;--deep:#9e4566;--cream:#fff8f5;--ink:#563b48}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(145deg,#fff4f6,#fffaf3 55%,#f7efff);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button{font:inherit;cursor:pointer}
+.screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+.panel{width:min(720px,100%);text-align:center}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:600 11px Arial,sans-serif;color:#b66c85}
+h1{font-size:clamp(38px,9vw,76px);line-height:1.02;font-weight:normal;margin:18px 0;color:#a94f70}
+h2{font-size:clamp(28px,6vw,44px);font-weight:normal;color:#a94f70;margin:12px 0}
+p{font-size:clamp(17px,3.8vw,21px);line-height:1.7}
+button.primary{border:0;border-radius:999px;background:linear-gradient(120deg,#d97899,#b85f83);color:white;padding:15px 27px;box-shadow:0 12px 30px #d9789944;margin-top:18px}
+.heart{font-size:42px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.hidden{display:none!important}
+.card{background:#ffffffc9;border:1px solid #f4d9e2;border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #b65d7b17}
+.photo{width:100%;max-height:70svh;object-fit:contain;border-radius:20px;background:#f7e8ed;box-shadow:0 10px 32px #74405522}
+.caption{font-style:italic;color:#9b6176;margin:14px 0 0}
+.dots{display:flex;justify-content:center;gap:7px;margin:15px}
+.dots span{width:7px;height:7px;border-radius:50%;background:#e8b7c7}
+.dots span.active{background:#b85f83;transform:scale(1.35)}
+.nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.nav button{border:1px solid #e8b6c7;background:#fff8fa;color:#9d5470;border-radius:999px;padding:11px 20px}
+.quote{font-size:clamp(21px,5vw,30px);line-height:1.5;color:#99506e;font-style:italic}
+.letter{text-align:left;white-space:pre-line;font-size:clamp(17px,3.8vw,20px);line-height:1.9}
+.footer{padding:30px 12px 55px;text-align:center;color:#a56d80;font-size:14px}
+.sparkle{position:fixed;pointer-events:none;opacity:.55;animation:float 7s linear infinite;font-size:22px}
+@keyframes float{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-15vh) rotate(220deg)}}
+.small{font:12px Arial,sans-serif;color:#a77b8b;letter-spacing:.04em}
+
+.music-control{position:fixed;right:14px;bottom:14px;z-index:20;border:1px solid #e8b6c7;background:#fff8faee;color:#9d5470;border-radius:999px;padding:10px 15px;box-shadow:0 8px 24px #74405522;font:13px Arial,sans-serif}
+</style>
+</head>
+<body>
+<audio id="birthdayMusic" src="music/anju_romantic_medley.mp3" preload="auto" loop></audio>\n<button class="music-control" id="musicControl" onclick="toggleMusic()">♫ Play music</button>\n<div class="sparkle" style="left:8%;animation-delay:-2s">♡</div><div class="sparkle" style="left:86%;animation-delay:-5s">✦</div>
+<section class="screen" id="opening">
+ <div class="panel">
+  <div class="heart">💗</div>
+  <div class="eyebrow">A little surprise, made with love</div>
+  <h1>For my<br><i>Pyaari Anju</i></h1>
+  <p>Before anything else… there is something I want you to know.</p>
+  <button class="primary" onclick="begin()">Open your surprise ✨</button>
+  <p class="small">A little world made just for you</p>
+  <p class="small" id="countdown">Counting down to 6 January 💗</p>
+ </div>
+</section>
+
+<section class="screen hidden" id="birthday">
+ <div class="panel card">
+  <div style="font-size:54px">🎂🎈</div>
+  <div class="eyebrow">6 January · Your special day</div>
+  <h1 style="font-size:clamp(42px,10vw,82px)">Happy Birthday,<br>Anju! 💖</h1>
+  <p>May your life be gentle with you and bring you tons of happiness.</p>
+  <p class="quote">“The world is kinder with you in it.”</p>
+  <button class="primary" onclick="showMemories()">Let's relive our little moments →</button>
+ </div>
+</section>
+
+<section class="screen hidden" id="memories">
+ <div class="panel card">
+  <div class="eyebrow">Little moments, big feelings</div>
+  <h2>Our memories 📸</h2>
+  <img class="photo" id="memoryPhoto" src="photos/memory-01.jpg" alt="A memory together">
+  <p class="caption" id="memoryCaption">My ordinary days feel special with you, Pyaari.</p>
+  <div class="dots" id="dots"></div>
+  <div class="nav"><button onclick="move(-1)">← Previous</button><button onclick="move(1)">Next memory →</button></div>
+ </div>
+</section>
+
+<section class="screen hidden" id="feelings">
+ <div class="panel card">
+  <div class="eyebrow">A few things I hope you never forget</div>
+  <h2>Because you're you…</h2>
+  <p class="quote" id="line">My ordinary days feel special with you, Pyaari.</p>
+  <button class="primary" onclick="nextLine()">One more thing 💗</button>
+ </div>
+</section>
+
+<section class="screen hidden" id="letter">
+ <div class="panel card">
+  <div class="heart">💌</div>
+  <div class="eyebrow">From my heart to yours</div>
+  <h2>Dear Pyaari…</h2>
+  <div class="letter">I keep thinking about how lucky I got with you.
+
+You have seen me at my worst and stayed anyway, and I do not say thank you nearly enough for that.
+
+This year, I hope and will pray for you. May your life be gentle with you and bring tons of happiness to you.
+
+Every time I think about finding some magical and perfect words for you, I fall short. So here is the honest truth:
+
+You make my most ordinary days feel worth it and make me feel butterflies.
+
+Thank you, Pyaari.
+
+Happy birthday, mera baccha. ❤️</div>
+  <p class="small" style="text-align:right;margin-top:25px">With love,<br><b>Risabh Srivastav</b></p>
+  <button class="primary" onclick="finish()">One last thing…</button>
+ </div>
+</section>
+
+<section class="screen hidden" id="ending">
+ <div class="panel">
+  <div class="heart">❤️</div>
+  <h1 style="font-size:clamp(38px,9vw,70px)">You are my<br><i>favourite person.</i></h1>
+  <p>Thank you for being my Pyaari. Keep smiling, keep being your lovely self.</p>
+  <h2>Happy Birthday, Anju! 🌷</h2>
+  <p class="small">Forever your Motu's Pyaari — with love, Risabh Srivastav</p>
+  <button class="primary" onclick="location.reload()">Replay our little surprise ↻</button>
+ </div>
+</section>
+<div class="footer">Made with love, just for Anju ♡</div>
+
+<script>
+const ids=['opening','birthday','memories','feelings','letter','ending'];
+const birthdayTarget=new Date('2027-01-06T00:00:00+05:30');
+function updateCountdown(){const el=document.getElementById('countdown');if(!el)return;const diff=birthdayTarget-Date.now();if(diff<=0){el.textContent='It’s your special day! Happy Birthday, Anju! 🎂';return;}const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000);el.textContent=`${days} days and ${hours} hours until 6 January 💗`;}
+updateCountdown();setInterval(updateCountdown,60000);
+function show(id){ids.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'});}
+function begin(){
+ show('birthday');
+ const music=document.getElementById('birthdayMusic');
+ music.volume=0.72;
+ music.play().then(()=>{document.getElementById('musicControl').textContent='♫ Pause music';}).catch(()=>{document.getElementById('musicControl').textContent='♫ Play music';});
+}
+function toggleMusic(){
+ const music=document.getElementById('birthdayMusic');
+ if(music.paused){music.play().then(()=>{document.getElementById('musicControl').textContent='♫ Pause music';}).catch(()=>{});}
+ else{music.pause();document.getElementById('musicControl').textContent='♫ Play music';}
+}
+function showMemories(){show('memories');}
+const photos=['memory-01.jpg','memory-02.jpg','memory-03.jpg','memory-04.jpg','memory-05.jpg','memory-06.png','memory-07.jpg','memory-08.jpg','memory-09.png','memory-10.jpg'];
+const captions=[
+'My ordinary days feel special with you, Pyaari.',
+'Your laugh is my favourite sound.',
+'Some moments become memories without even trying.',
+'The world is kinder with you in it.',
+'My favourite person, in her own little world.',
+'Better together — always.',
+'My favourite view is a happy you.',
+'Even the smallest moments feel special with you.',
+'So lucky to have these little memories.',
+'My Pyaari, my favourite kind of happiness.'
+];
+let index=0;
+function renderPhoto(){
+ document.getElementById('memoryPhoto').src='photos/'+photos[index];
+ document.getElementById('memoryCaption').textContent=captions[index];
+ document.getElementById('dots').innerHTML=photos.map((_,i)=>`<span class="${i===index?'active':''}"></span>`).join('');
+}
+function move(n){index=(index+n+photos.length)%photos.length;renderPhoto();if(index===photos.length-1){/* keep last photo visible */}}
+const lines=[
+'My ordinary days feel special with you, Pyaari.',
+'The world is kinder with you in it.',
+'My worst days end up with blushing if you are mine.',
+'You believed in me when I didn’t believe in myself and felt low.',
+'Your laugh is my favourite sound.'
+];
+let li=0;
+function nextLine(){li++;if(li>=lines.length){show('letter');return;}document.getElementById('line').textContent=lines[li];}
+function finish(){show('ending');}
+renderPhoto();
+</script>
+</body>
+</html>
